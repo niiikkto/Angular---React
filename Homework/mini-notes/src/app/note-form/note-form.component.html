@@ -1,0 +1,42 @@
+<div class="card">
+    <h1 style="margin-top: 0; font-size: 20px;">Создать заметку</h1>
+
+    <form [formGroup]="noteForm" (ngSubmit)="onSubmit()">
+        <div class="field">
+            <label for="title">Заголовок</label>
+            <input id="title" type="text" formControlName="title" placeholder="Введите заголовок" />
+            @if (title?.invalid && title?.touched) {
+            @if (title?.errors?.['required']) {
+            <p class="error-text">Заголовок обязателен для заполнения</p>
+            }
+            @if (title?.errors?.['minlength']) {
+            <p class="error-text">Минимальная длина заголовка — 3 символа</p>
+            }
+            }
+        </div>
+
+        <div class="field">
+            <label for="text">Текст заметки</label>
+            <textarea id="text" rows="4" formControlName="text" placeholder="Введите текст заметки"></textarea>
+            @if (text?.invalid && text?.touched) {
+            @if (text?.errors?.['required']) {
+            <p class="error-text">Текст заметки обязателен</p>
+            }
+            @if (text?.errors?.['minlength']) {
+            <p class="error-text">Минимальная длина текста — 5 символов</p>
+            }
+            }
+        </div>
+
+        <button type="submit" class="primary" [disabled]="noteForm.invalid">
+            Сохранить заметку
+        </button>
+
+        @if (successMessage) {
+        <p class="success-text">{{ successMessage }}</p>
+        }
+        @if (errorMessage) {
+        <p class="error-text" style="margin-top: 10px;">{{ errorMessage }}</p>
+        }
+    </form>
+</div>

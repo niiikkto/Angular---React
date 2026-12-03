@@ -1,0 +1,23 @@
+<h1 style="margin-top: 0; font-size: 22px;">Список заметок</h1>
+
+@if (isLoading) {
+<div class="card">Загрузка...</div>
+} @else if (errorMessage) {
+<div class="card" style="color: #dc2626; border-color: #fecaca;">
+    {{ errorMessage }}
+</div>
+} @else {
+@for (note of notes; track note.id) {
+<div class="card note-item">
+    <div class="note-content">
+        <h3 class="note-title">{{ note.title }}</h3>
+        <p class="note-text">{{ note.text }}</p>
+    </div>
+    <button class="danger" (click)="remove(note.id)">Удалить</button>
+</div>
+} @empty {
+<div class="card" style="color: #71717a; text-align: center;">
+    Заметок нет
+</div>
+}
+}

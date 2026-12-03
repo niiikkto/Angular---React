@@ -1,0 +1,11 @@
+<header class="header">
+    <nav class="nav container">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Главная</a>
+        <a routerLink="/notes" routerLinkActive="active">Заметки</a>
+        <a routerLink="/create" routerLinkActive="active">Создать</a>
+    </nav>
+</header>
+
+<main class="container">
+    <router-outlet></router-outlet>
+</main>
